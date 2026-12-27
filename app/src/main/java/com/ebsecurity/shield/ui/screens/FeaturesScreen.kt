@@ -36,14 +36,14 @@ private data class Feature(
 private val features = listOf(
     Feature("Security Dashboard", "Review the device security checks available today.", true),
     Feature("Device Information Checker", "View basic hardware and Android details.", true),
-    Feature("App Security Scan", "Coming soon.", false),
-    Feature("Privacy Advisor", "Coming soon.", false),
-    Feature("Network Safety Check", "Coming soon.", false),
-    Feature("Permission Manager", "Coming soon.", false),
-    Feature("Malware Protection", "Coming soon.", false),
-    Feature("Secure Browsing", "Coming soon.", false),
-    Feature("Data Backup Monitor", "Coming soon.", false),
+    Feature("Installed App Permission Checker", "Coming soon.", false),
+    Feature("Suspicious App Risk Indicator", "Coming soon.", false),
+    Feature("Wi-Fi Security Information", "Coming soon.", false),
+    Feature("Safe URL Checker", "Coming soon.", false),
+    Feature("Privacy Protection Guide", "Coming soon.", false),
     Feature("Security Alerts", "Coming soon.", false),
+    Feature("Security Scan Report", "Coming soon.", false),
+    Feature("Security Tips", "Coming soon.", false),
 )
 
 @Composable
