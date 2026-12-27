@@ -23,7 +23,7 @@ class WifiSecurityInfoProvider(context: Context) {
         }
 
         val ssid = wifiInfo?.ssid
-            ?.takeUnless { it.isBlank() || it.equals(WifiInfo.UNKNOWN_SSID, ignoreCase = true) }
+            ?.takeUnless { it.isBlank() || it.equals("<unknown ssid>", ignoreCase = true) }
             ?.removeSurrounding("\"")
 
         val securityType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && wifiInfo != null) {
