@@ -33,6 +33,7 @@ import com.ebsecurity.shield.ui.screens.SafeUrlScreen
 import com.ebsecurity.shield.ui.screens.PrivacyProtectionGuideScreen
 import com.ebsecurity.shield.ui.screens.SecurityAlertsScreen
 import com.ebsecurity.shield.ui.screens.SecurityScanReportScreen
+import com.ebsecurity.shield.ui.screens.SecurityTipsScreen
 
 private data class TabItem(val label: String, val icon: ImageVector)
 
@@ -86,6 +87,8 @@ fun ShieldApp() {
                     SecurityAlertsScreen()
                 } else if (selectedFeature == "Security Scan Report") {
                     SecurityScanReportScreen()
+                } else if (selectedFeature == "Security Tips") {
+                    SecurityTipsScreen()
                 } else {
                     FeaturesScreen(onFeatureClick = { selectedFeature = it })
                 }
