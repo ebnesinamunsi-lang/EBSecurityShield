@@ -89,6 +89,7 @@ fun FeaturesScreen(onFeatureClick: (String) -> Unit) {
                         } else {
                             StatusPill(text = "Coming soon", active = false)
                         }
+                    }
                 }
             }
         }
