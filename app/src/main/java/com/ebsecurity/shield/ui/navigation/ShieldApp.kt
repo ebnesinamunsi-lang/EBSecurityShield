@@ -26,6 +26,7 @@ import com.ebsecurity.shield.ui.screens.DashboardScreen
 import com.ebsecurity.shield.ui.screens.DeviceInfoScreen
 import com.ebsecurity.shield.ui.screens.FeaturesScreen
 import com.ebsecurity.shield.ui.screens.InstalledAppPermissionScreen
+import com.ebsecurity.shield.ui.screens.PermissionRiskScreen
 
 private data class TabItem(val label: String, val icon: ImageVector)
 
@@ -67,6 +68,8 @@ fun ShieldApp() {
                 1 -> DeviceInfoScreen(deviceInfo = deviceInfo)
                 else -> if (selectedFeature == "Installed App Permission Checker") {
                     InstalledAppPermissionScreen(installedApps)
+                } else if (selectedFeature == "Suspicious App Risk Indicator") {
+                    PermissionRiskScreen(installedApps)
                 } else {
                     FeaturesScreen(onFeatureClick = { selectedFeature = it })
                 }
