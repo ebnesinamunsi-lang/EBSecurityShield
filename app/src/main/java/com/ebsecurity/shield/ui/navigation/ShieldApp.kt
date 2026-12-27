@@ -20,10 +20,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import com.ebsecurity.shield.device.DeviceInfoProvider
+import com.ebsecurity.shield.device.AppPermissionScanner
 import com.ebsecurity.shield.security.SecurityChecker
 import com.ebsecurity.shield.ui.screens.DashboardScreen
 import com.ebsecurity.shield.ui.screens.DeviceInfoScreen
 import com.ebsecurity.shield.ui.screens.FeaturesScreen
+import com.ebsecurity.shield.ui.screens.InstalledAppPermissionScreen
 
 private data class TabItem(val label: String, val icon: ImageVector)
 
@@ -38,7 +40,9 @@ fun ShieldApp() {
     val context = LocalContext.current
     val assessment = remember(context) { SecurityChecker(context).assess() }
     val deviceInfo = remember(context) { DeviceInfoProvider(context).getDeviceInfo() }
+    val installedApps = remember(context) { AppPermissionScanner(context).scan() }
     var selectedTab by remember { mutableIntStateOf(0) }
+    var selectedFeature by remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
 
     Scaffold(
         bottomBar = {
@@ -46,7 +50,10 @@ fun ShieldApp() {
                 tabs.forEachIndexed { index, tab ->
                     NavigationBarItem(
                         selected = selectedTab == index,
-                        onClick = { selectedTab = index },
+                        onClick = {
+                            selectedTab = index
+                            selectedFeature = null
+                        },
                         icon = { Icon(tab.icon, contentDescription = tab.label) },
                         label = { Text(tab.label) },
                     )
@@ -58,7 +65,11 @@ fun ShieldApp() {
             when (selectedTab) {
                 0 -> DashboardScreen(assessment = assessment)
                 1 -> DeviceInfoScreen(deviceInfo = deviceInfo)
-                else -> FeaturesScreen()
+                else -> if (selectedFeature == "Installed App Permission Checker") {
+                    InstalledAppPermissionScreen(installedApps)
+                } else {
+                    FeaturesScreen(onFeatureClick = { selectedFeature = it })
+                }
             }
         }
     }
