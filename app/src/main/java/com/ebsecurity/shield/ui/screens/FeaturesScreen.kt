@@ -41,7 +41,7 @@ private val features = listOf(
     Feature("Safe URL Checker", "Checks visible URL warning signs offline; this is not a guarantee.", true),
     Feature("Privacy Protection Guide", "Practical privacy guidance in Bengali and English.", true),
     Feature("Security Alerts", "Alerts on a score decrease when the app opens or resumes.", true),
-    Feature("Security Scan Report", "Coming soon.", false),
+    Feature("Security Scan Report", "Saves and shares a current dashboard and app-permission summary.", true),
     Feature("Security Tips", "Coming soon.", false),
 )
 
