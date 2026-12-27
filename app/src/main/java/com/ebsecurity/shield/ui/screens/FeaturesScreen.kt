@@ -38,7 +38,7 @@ private val features = listOf(
     Feature("Installed App Permission Checker", "List installed apps and their declared permissions.", true),
     Feature("Suspicious App Risk Indicator", "Permission-based indicators from declared permissions.", true),
     Feature("Wi-Fi Security Information", "Shows the connected Wi-Fi name and security type when Android allows it.", true),
-    Feature("Safe URL Checker", "Coming soon.", false),
+    Feature("Safe URL Checker", "Checks visible URL warning signs offline; this is not a guarantee.", true),
     Feature("Privacy Protection Guide", "Coming soon.", false),
     Feature("Security Alerts", "Coming soon.", false),
     Feature("Security Scan Report", "Coming soon.", false),
