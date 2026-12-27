@@ -40,7 +40,7 @@ private val features = listOf(
     Feature("Wi-Fi Security Information", "Shows the connected Wi-Fi name and security type when Android allows it.", true),
     Feature("Safe URL Checker", "Checks visible URL warning signs offline; this is not a guarantee.", true),
     Feature("Privacy Protection Guide", "Practical privacy guidance in Bengali and English.", true),
-    Feature("Security Alerts", "Coming soon.", false),
+    Feature("Security Alerts", "Alerts on a score decrease when the app opens or resumes.", true),
     Feature("Security Scan Report", "Coming soon.", false),
     Feature("Security Tips", "Coming soon.", false),
 )
