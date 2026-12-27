@@ -18,10 +18,10 @@ class MainActivity : ComponentActivity() {
                 ShieldApp()
             }
         }
+    }
 
-        override fun onResume() {
-            super.onResume()
-            alertMonitor.observeScore(SecurityChecker(this).assess().score)
-        }
+    override fun onResume() {
+        super.onResume()
+        alertMonitor.observeScore(SecurityChecker(this).assess().score)
     }
 }
