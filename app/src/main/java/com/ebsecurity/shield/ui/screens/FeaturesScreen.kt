@@ -1,0 +1,95 @@
+package com.ebsecurity.shield.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.ebsecurity.shield.ui.components.ScreenHeader
+import com.ebsecurity.shield.ui.components.StatusPill
+import com.ebsecurity.shield.ui.theme.ShieldGreen
+import com.ebsecurity.shield.ui.theme.ShieldMuted
+
+private data class Feature(
+    val name: String,
+    val description: String,
+    val active: Boolean,
+)
+
+private val features = listOf(
+    Feature("Security Dashboard", "Review the device security checks available today.", true),
+    Feature("Device Information Checker", "View basic hardware and Android details.", true),
+    Feature("App Security Scan", "Coming soon.", false),
+    Feature("Privacy Advisor", "Coming soon.", false),
+    Feature("Network Safety Check", "Coming soon.", false),
+    Feature("Permission Manager", "Coming soon.", false),
+    Feature("Malware Protection", "Coming soon.", false),
+    Feature("Secure Browsing", "Coming soon.", false),
+    Feature("Data Backup Monitor", "Coming soon.", false),
+    Feature("Security Alerts", "Coming soon.", false),
+)
+
+@Composable
+fun FeaturesScreen() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+    ) {
+        ScreenHeader(
+            eyebrow = "What you can do",
+            title = "Features",
+            subtitle = "Two tools are available in this basic version.",
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            features.forEach { feature ->
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                ) {
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            imageVector = if (feature.active) Icons.Filled.CheckCircle else Icons.Filled.Lock,
+                            contentDescription = null,
+                            tint = if (feature.active) ShieldGreen else ShieldMuted,
+                            modifier = Modifier.size(22.dp),
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(feature.name, style = MaterialTheme.typography.titleSmall)
+                            Text(feature.description, style = MaterialTheme.typography.bodySmall, color = ShieldMuted)
+                        }
+                        if (feature.active) {
+                            StatusPill(text = "Active", active = true)
+                        } else {
+                            StatusPill(text = "Coming soon", active = false)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
