@@ -21,12 +21,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import com.ebsecurity.shield.device.DeviceInfoProvider
 import com.ebsecurity.shield.device.AppPermissionScanner
+import com.ebsecurity.shield.device.WifiSecurityInfoProvider
 import com.ebsecurity.shield.security.SecurityChecker
 import com.ebsecurity.shield.ui.screens.DashboardScreen
 import com.ebsecurity.shield.ui.screens.DeviceInfoScreen
 import com.ebsecurity.shield.ui.screens.FeaturesScreen
 import com.ebsecurity.shield.ui.screens.InstalledAppPermissionScreen
 import com.ebsecurity.shield.ui.screens.PermissionRiskScreen
+import com.ebsecurity.shield.ui.screens.WifiSecurityScreen
 
 private data class TabItem(val label: String, val icon: ImageVector)
 
@@ -70,6 +72,8 @@ fun ShieldApp() {
                     InstalledAppPermissionScreen(installedApps)
                 } else if (selectedFeature == "Suspicious App Risk Indicator") {
                     PermissionRiskScreen(installedApps)
+                } else if (selectedFeature == "Wi-Fi Security Information") {
+                    WifiSecurityScreen()
                 } else {
                     FeaturesScreen(onFeatureClick = { selectedFeature = it })
                 }
