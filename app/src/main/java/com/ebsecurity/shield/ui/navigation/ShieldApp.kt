@@ -30,6 +30,7 @@ import com.ebsecurity.shield.ui.screens.InstalledAppPermissionScreen
 import com.ebsecurity.shield.ui.screens.PermissionRiskScreen
 import com.ebsecurity.shield.ui.screens.WifiSecurityScreen
 import com.ebsecurity.shield.ui.screens.SafeUrlScreen
+import com.ebsecurity.shield.ui.screens.PrivacyProtectionGuideScreen
 
 private data class TabItem(val label: String, val icon: ImageVector)
 
@@ -77,6 +78,8 @@ fun ShieldApp() {
                     WifiSecurityScreen()
                 } else if (selectedFeature == "Safe URL Checker") {
                     SafeUrlScreen()
+                } else if (selectedFeature == "Privacy Protection Guide") {
+                    PrivacyProtectionGuideScreen()
                 } else {
                     FeaturesScreen(onFeatureClick = { selectedFeature = it })
                 }
