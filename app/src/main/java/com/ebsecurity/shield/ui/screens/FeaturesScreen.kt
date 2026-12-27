@@ -59,7 +59,7 @@ fun FeaturesScreen(onFeatureClick: (String) -> Unit) {
         ScreenHeader(
             eyebrow = "What you can do",
             title = "Features",
-            subtitle = "Two tools are available in this basic version.",
+            subtitle = "See the tools currently available in this version.",
         )
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             features.forEach { feature ->
@@ -89,59 +89,58 @@ fun FeaturesScreen(onFeatureClick: (String) -> Unit) {
                         } else {
                             StatusPill(text = "Coming soon", active = false)
                         }
-                    }
-
-                    @Composable
-                    fun InstalledAppPermissionScreen(apps: List<InstalledAppPermissions>) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .verticalScroll(rememberScrollState())
-                                .padding(horizontal = 20.dp, vertical = 24.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp),
-                        ) {
-                            ScreenHeader(
-                                eyebrow = "Installed applications",
-                                title = "App permissions",
-                                subtitle = "${apps.size} user-installed apps · requested permissions only",
-                            )
-                            apps.forEach { app ->
-                                Surface(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    shape = RoundedCornerShape(16.dp),
-                                    color = MaterialTheme.colorScheme.surface,
-                                ) {
-                                    Column(
-                                        modifier = Modifier.padding(16.dp),
-                                        verticalArrangement = Arrangement.spacedBy(5.dp),
-                                    ) {
-                                        Text(app.name, style = MaterialTheme.typography.titleSmall)
-                                        Text(app.packageName, style = MaterialTheme.typography.bodySmall, color = ShieldMuted)
-                                        Text(
-                                            text = app.permissions
-                                                .takeIf { it.isNotEmpty() }
-                                                ?.joinToString { permissionLabel(it) }
-                                                ?: "No permissions declared",
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = ShieldMuted,
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    private fun permissionLabel(permission: String): String {
-                        val suffix = permission.substringAfterLast('.')
-                        return suffix
-                            .removePrefix("READ_")
-                            .removePrefix("WRITE_")
-                            .lowercase()
-                            .replace('_', ' ')
-                            .replaceFirstChar { it.uppercase() }
-                    }
                 }
             }
         }
     }
+}
+
+@Composable
+fun InstalledAppPermissionScreen(apps: List<InstalledAppPermissions>) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        ScreenHeader(
+            eyebrow = "Installed applications",
+            title = "App permissions",
+            subtitle = "${apps.size} user-installed apps · requested permissions only",
+        )
+        apps.forEach { app ->
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surface,
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    Text(app.name, style = MaterialTheme.typography.titleSmall)
+                    Text(app.packageName, style = MaterialTheme.typography.bodySmall, color = ShieldMuted)
+                    Text(
+                        text = app.permissions
+                            .takeIf { it.isNotEmpty() }
+                            ?.joinToString { permissionLabel(it) }
+                            ?: "No permissions declared",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = ShieldMuted,
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun permissionLabel(permission: String): String {
+    val suffix = permission.substringAfterLast('.')
+    return suffix
+        .removePrefix("READ_")
+        .removePrefix("WRITE_")
+        .lowercase()
+        .replace('_', ' ')
+        .replaceFirstChar { it.uppercase() }
 }
